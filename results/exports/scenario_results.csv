@@ -1,0 +1,4 @@
+Scenario,Solar_share_%,Solar_energy_MWh,Curtailment_MWh,Total_cost_MEUR,Avg_cost_€/MWh
+Solar20pct,19.84,1146993,9533,370.85,64.13
+Solar40pct,30.51,1764219,548831,321.47,55.59
+Solar60pct,34.61,2001091,1468485,302.52,52.32
