@@ -1,4 +1,4 @@
-# 🇭🇷 Croatia Power System Modelling using PyPSA
+# Croatia Power System Modelling using PyPSA
 
 ## Techno-Economic Assessment of Solar PV Integration in Croatia
 
@@ -10,13 +10,12 @@ The project demonstrates key techniques used in:
 
 * Energy System Modelling
 * Renewable Energy Integration Studies
-* Electricity Market Analysis
 * Optimization-Based Energy Planning
 * Energy Transition Assessment
 
 ---
 
-# 📌 Project Workflow
+# Project Workflow
 
 ```text
 OPSD Demand Data
@@ -38,7 +37,7 @@ Cost & Curtailment Analysis
 
 ---
 
-# 🛠 Technologies Used
+# Technologies Used
 
 * Python
 * PyPSA
@@ -50,7 +49,7 @@ Cost & Curtailment Analysis
 
 ---
 
-# ⚡ Scenario Definition
+# Scenario Definition
 
 Three solar deployment scenarios were evaluated.
 
@@ -64,7 +63,7 @@ Solar capacity was scaled using resource profiles from Split and Zagreb to progr
 
 ---
 
-# 📊 Scenario Results
+# Scenario Results
 
 | Scenario   | Solar Share (%) | Solar Energy (MWh) | Curtailment (MWh) | Total Cost (M€) | Avg Cost (€/MWh) |
 | ---------- | --------------: | -----------------: | ----------------: | --------------: | ---------------: |
@@ -74,7 +73,7 @@ Solar capacity was scaled using resource profiles from Split and Zagreb to progr
 
 ---
 
-# 📉 System Cost vs Solar Penetration
+# System Cost vs Solar Penetration
 
 ![Cost vs Solar Share](results/figures/cost_vs_solar_share.png)
 
@@ -82,7 +81,7 @@ Increasing solar penetration reduced overall system costs by displacing higher-c
 
 ---
 
-# ☀️ Generation Mix – 20% Solar Scenario
+# Generation Mix – 20% Solar Scenario
 
 ![Solar20 Generation Mix](results/figures/solar20_generation_mix.png)
 
@@ -90,7 +89,7 @@ At moderate solar penetration levels, solar generation contributes significantly
 
 ---
 
-# ☀️☀️ Generation Mix – 40% Solar Scenario
+# Generation Mix – 40% Solar Scenario
 
 ![Solar40 Generation Mix](results/figures/solar40_generation_mix.png)
 
@@ -98,7 +97,7 @@ Increasing solar deployment further reduces reliance on gas-fired generation whi
 
 ---
 
-# ☀️☀️☀️ Generation Mix – 60% Solar Scenario
+# Generation Mix – 60% Solar Scenario
 
 ![Solar60 Generation Mix](results/figures/solar60_generation_mix.png)
 
@@ -106,7 +105,7 @@ At high solar penetration levels, solar generation supplies a substantial portio
 
 ---
 
-# 🔍 Key Findings
+# Key Findings
 
 ### Renewable Integration
 
@@ -142,7 +141,7 @@ This indicates a growing need for flexibility measures such as:
 
 ---
 
-# 📁 Repository Structure
+# Repository Structure
 
 ```text
 croatia-power-system-modelling-pypsa/
@@ -167,7 +166,7 @@ croatia-power-system-modelling-pypsa/
 
 ---
 
-# 🚀 Reproducing the Analysis
+# Reproducing the Analysis
 
 Clone the repository:
 
@@ -204,7 +203,7 @@ to reproduce all results, figures, and exported outputs.
 
 ---
 
-# ⚠️ Model Assumptions and Limitations
+# Model Assumptions and Limitations
 
 This project provides a simplified representation of the Croatian electricity system.
 
@@ -231,7 +230,7 @@ Future extensions could include:
 
 ---
 
-# 👨‍💻 Author
+# Author
 
 **Kelvin Nosakhare Eguavoen**
 
@@ -239,13 +238,12 @@ Energy Researcher | Energy Systems Analyst | Renewable Energy Modelling
 
 * PhD Energy Research, Indian Institute of Science (IISc), Bangalore
 * MTech Energy Studies, IIT Delhi
-* BSc Physics (First Class Honours), University of Benin
+* BSc Industrial Physics (First Class Honours), University of Benin
 
 ### Areas of Interest
 
 * Energy System Modelling
 * Renewable Energy Integration
-* Electricity Market Analysis
 * Energy Analytics
 * Sustainability
 * Energy Transition
