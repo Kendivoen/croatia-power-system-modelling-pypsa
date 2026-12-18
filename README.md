@@ -4,7 +4,9 @@
 
 This project evaluates the impact of increasing solar photovoltaic (PV) penetration on the Croatian electricity system using the **Python for Power System Analysis (PyPSA)** framework.
 
-A simplified national-scale power system model is developed using Croatian electricity demand data and solar generation profiles for Split and Zagreb. Multiple renewable integration scenarios are simulated to assess their impact on generation dispatch, renewable curtailment, and system cost.
+A simplified national-scale power system model is developed using Croatian electricity demand data and solar generation profiles for Split and Zagreb. Multiple renewable integration scenarios are simulated to assess their impact on generation dispatch, renewable curtailment, and gas fuel cost.
+
+**Data period:** the Croatian hourly demand data available from Open Power System Data covers only 1 January to 30 April 2019 (2,880 hours). All results describe this four-month winter and spring period, not a full year.
 
 The project demonstrates key techniques used in:
 
@@ -32,7 +34,7 @@ Optimization (HiGHS Solver)
         ↓
 Dispatch Simulation
         ↓
-Cost & Curtailment Analysis
+Gas Fuel Cost & Curtailment Analysis
 ```
 
 ---
@@ -51,33 +53,37 @@ Cost & Curtailment Analysis
 
 # Scenario Definition
 
-Three solar deployment scenarios were evaluated.
+Three solar deployment scenarios were evaluated. In each, solar capacity is sized so that the solar potential equals a target share of demand over the modelled period (January to April 2019), split equally between Split and Zagreb.
 
-| Scenario   | Target Solar Contribution |
-| ---------- | ------------------------- |
-| Solar20pct | 20%                       |
-| Solar40pct | 40%                       |
-| Solar60pct | 60%                       |
+| Scenario   | Sizing Target (share of demand) | Installed Solar Capacity (MW) |
+| ---------- | ------------------------------: | ----------------------------: |
+| Solar20pct | 20%                             | 2,776                         |
+| Solar40pct | 40%                             | 5,552                         |
+| Solar60pct | 60%                             | 8,328                         |
 
-Solar capacity was scaled using resource profiles from Split and Zagreb to progressively increase renewable penetration within the system.
+The scenario names are sizing targets. The share that solar actually delivers is lower in the larger scenarios, because surplus solar is curtailed (the model has no storage and no exports).
 
 ---
 
 # Scenario Results
 
-| Scenario   | Solar Share (%) | Solar Energy (MWh) | Curtailment (MWh) | Total Cost (M€) | Avg Cost (€/MWh) |
-| ---------- | --------------: | -----------------: | ----------------: | --------------: | ---------------: |
-| Solar20pct |           19.84 |          1,146,993 |             9,533 |          370.85 |            64.13 |
-| Solar40pct |           30.51 |          1,764,219 |           548,831 |          321.47 |            55.59 |
-| Solar60pct |           34.61 |          2,001,091 |         1,468,485 |          302.52 |            52.32 |
+Modelled period: 1 January to 30 April 2019. Total demand over the period is 5.97 TWh.
+
+| Scenario   | Target (%) | Delivered Solar Share (%) | Solar Energy (MWh) | Curtailment (MWh) | Gas Fuel Cost (M€) | Avg Gas Fuel Cost (€/MWh) |
+| ---------- | ---------: | ------------------------: | -----------------: | ----------------: | -----------------: | ------------------------: |
+| Solar20pct |         20 |                     19.90 |          1,187,735 |             6,307 |             382.43 |                     64.08 |
+| Solar40pct |         40 |                     31.16 |          1,859,944 |           528,140 |             328.66 |                     55.07 |
+| Solar60pct |         60 |                     35.50 |          2,118,844 |         1,463,282 |             307.94 |                     51.60 |
+
+The only cost in the model is the fuel cost of the gas generator (80 €/MWh). Solar investment and operating costs are not included, so these figures show how much gas fuel is avoided, not the total cost of the system.
 
 ---
 
-# System Cost vs Solar Penetration
+# Gas Fuel Cost vs Solar Penetration
 
-![Cost vs Solar Share](results/figures/cost_vs_solar_share.png)
+![Gas Fuel Cost vs Solar Share](results/figures/cost_vs_solar_share.png)
 
-Increasing solar penetration reduced overall system costs by displacing higher-cost gas generation with low-marginal-cost renewable energy.
+Gas fuel cost falls as solar share rises, because solar displaces gas at zero marginal cost. This is expected in a model where gas fuel is the only cost, and it says nothing about the investment needed to build the solar capacity.
 
 ---
 
@@ -85,7 +91,7 @@ Increasing solar penetration reduced overall system costs by displacing higher-c
 
 ![Solar20 Generation Mix](results/figures/solar20_generation_mix.png)
 
-At moderate solar penetration levels, solar generation contributes significantly during daylight hours while gas generation provides system adequacy during low-solar periods.
+At the lowest solar level, solar generation contributes during daylight hours while gas generation covers the rest of the demand. The plot shows the first 72 hours of the period (early January 2019).
 
 ---
 
@@ -93,7 +99,7 @@ At moderate solar penetration levels, solar generation contributes significantly
 
 ![Solar40 Generation Mix](results/figures/solar40_generation_mix.png)
 
-Increasing solar deployment further reduces reliance on gas-fired generation while beginning to introduce noticeable renewable curtailment.
+Doubling the capacity reduces reliance on gas further, but a large amount of solar is now curtailed during the middle of the day.
 
 ---
 
@@ -101,35 +107,33 @@ Increasing solar deployment further reduces reliance on gas-fired generation whi
 
 ![Solar60 Generation Mix](results/figures/solar60_generation_mix.png)
 
-At high solar penetration levels, solar generation supplies a substantial portion of electricity demand. However, renewable curtailment increases significantly, highlighting the need for flexibility resources.
+With the largest capacity, solar supplies the whole demand at midday, and curtailment grows sharply, highlighting the need for flexibility resources.
 
 ---
 
 # Key Findings
 
-### Renewable Integration
+### Solar Share and Curtailment
 
-Increasing solar deployment substantially increased renewable electricity generation and reduced dependence on thermal generation.
+Tripling the installed solar capacity (2,776 MW to 8,328 MW) raised the delivered solar share only from 19.9% to 35.5%. Most of the extra solar energy was curtailed, because there is no storage or export to absorb it at midday.
 
-### Cost Reduction
+### Gas Fuel Cost
 
-Average generation cost decreased from:
+Average gas fuel cost per MWh of demand fell from:
 
-* **64.13 €/MWh** (Solar20pct)
-* **55.59 €/MWh** (Solar40pct)
-* **52.32 €/MWh** (Solar60pct)
+* **64.08 €/MWh** (Solar20pct)
+* **55.07 €/MWh** (Solar40pct)
+* **51.60 €/MWh** (Solar60pct)
 
-demonstrating the economic advantage of low-marginal-cost solar generation.
+The saving per extra MW of solar shrinks as capacity grows, because more of the output is curtailed. These figures include gas fuel only, not the cost of building solar capacity.
 
 ### Curtailment Challenges
 
-Renewable curtailment increased rapidly with solar deployment.
-
 | Scenario   | Curtailment (GWh) |
 | ---------- | ----------------: |
-| Solar20pct |               9.5 |
-| Solar40pct |             548.8 |
-| Solar60pct |            1468.5 |
+| Solar20pct |               6.3 |
+| Solar40pct |             528.1 |
+| Solar60pct |           1,463.3 |
 
 This indicates a growing need for flexibility measures such as:
 
@@ -156,8 +160,6 @@ croatia-power-system-modelling-pypsa/
 ├── results/
 │   ├── exports/
 │   └── figures/
-│
-├── docs/
 │
 ├── requirements.txt
 ├── README.md
@@ -216,6 +218,10 @@ Key simplifications include:
 * No wind generation
 * Simplified gas generator operation
 * No unit commitment constraints
+
+* Four months of demand data only (1 January to 30 April 2019), the full extent of the Open Power System Data series for Croatia. Winter and early spring are the weakest solar months, so full-year results would differ.
+* The only cost is gas fuel (80 €/MWh). Solar capital and operating costs are not modelled, so cost results show avoided gas fuel, not total system cost.
+* Scenario names are sizing targets. The share delivered is lower because surplus solar is curtailed.
 
 The model is therefore intended as an educational and portfolio demonstration rather than a production-grade power system planning model.
 

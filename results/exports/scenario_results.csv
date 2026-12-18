@@ -1,4 +1,4 @@
-Scenario,Solar_share_%,Solar_energy_MWh,Curtailment_MWh,Total_cost_MEUR,Avg_cost_€/MWh
-Solar20pct,19.84,1146993,9533,370.85,64.13
-Solar40pct,30.51,1764219,548831,321.47,55.59
-Solar60pct,34.61,2001091,1468485,302.52,52.32
+Scenario,Target_share_%,Delivered_share_%,Solar_capacity_MW,Solar_energy_MWh,Curtailment_MWh,Gas_fuel_cost_MEUR,Avg_gas_fuel_cost_EUR_per_MWh
+Solar20pct,20,19.9,2776,1187735,6307,382.43,64.08
+Solar40pct,40,31.16,5552,1859944,528140,328.66,55.07
+Solar60pct,60,35.5,8328,2118844,1463282,307.94,51.6
